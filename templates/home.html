@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MTN Churn Prediction App</title>
     <style>
         :root {
@@ -28,6 +29,7 @@
             margin: 0;
             min-height: 100vh;
             padding: 32px 16px 48px;
+            overflow-x: hidden;
         }
         .container {
             max-width: 980px;
@@ -38,6 +40,8 @@
             border-radius: 28px;
             border: 1px solid var(--panel-border);
             box-shadow: var(--shadow);
+            box-sizing: border-box;
+            width: 100%;
         }
         .hero {
             display: grid;
@@ -142,6 +146,7 @@
             background: #fff;
             color: var(--text);
             font-size: 0.98rem;
+            min-width: 0;
         }
         input:focus,
         select:focus {
@@ -217,12 +222,42 @@
             font-weight: 700;
         }
         @media (max-width: 760px) {
+            body {
+                padding: 14px 10px 24px;
+            }
             .container {
-                padding: 20px;
-                border-radius: 22px;
+                padding: 16px;
+                border-radius: 18px;
             }
             .hero {
                 grid-template-columns: 1fr;
+                gap: 14px;
+            }
+            .hero-card,
+            .hero-note,
+            .result,
+            .error,
+            .note {
+                padding: 14px;
+                border-radius: 16px;
+            }
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+            .field {
+                padding: 12px;
+                border-radius: 14px;
+            }
+            h1 {
+                font-size: 1.8rem;
+                line-height: 1.1;
+            }
+            .actions {
+                align-items: stretch;
+            }
+            button {
+                width: 100%;
             }
         }
     </style>

@@ -80,3 +80,5 @@ python app.py
 
 - `model.pkl` was regenerated in the current local environment and the requirements are pinned to match that saved model.
 - If you retrain the pipeline in the notebook, save the new `model.pkl` in this workspace to keep the app in sync.
+- On Render, make sure the service uses a supported Python version such as `3.11` or the version in `render.yaml`. If Render starts with Python `3.14`, set the `PYTHON_VERSION` environment variable in Render or redeploy using the repo's `render.yaml`.
+- `setuptools` is included in `requirements.txt` because Gunicorn may need `pkg_resources` during startup on some Render environments.
